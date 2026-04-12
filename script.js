@@ -4,41 +4,45 @@ const list = document.getElementById("taskList");
 
 // CRUD- Create, Read, Update, Delete
 // Create - Create a new task
-addBtn.addEventListener("click", function(){
-    const newTask = input.value.trim();
-    if(newTask===""){
-        alert("Please enter a task");
-        return;
+addBtn.addEventListener("click", function () {
+  const newTask = input.value.trim();
+  if (newTask === "") {
+    alert("Please enter a task");
+    return;
+  }
+
+  const li = document.createElement("li");
+  const span = document.createElement("span");
+  span.textContent = newTask;
+  // li.appendChild = span;
+  li.appendChild(span);
+
+  list.appendChild(li);
+
+  const editBtn = document.createElement("button");
+  editBtn.textContent = "Edit";
+
+  editBtn.addEventListener("click", function () {
+    console.log(span.innerText);
+    let newValue = span.innerText;
+
+    const updatedTask = prompt("Enter updated task", newValue);
+    if (updatedTask !== null && updatedTask.trim() !== "") {
+      span.textContent = updatedTask.trim();
     }
+  });
+  li.appendChild(editBtn);
 
-    const li = document.createElement("li");
-    li.textContent = newTask ;
-
-    list.appendChild(li);
-
-   const editBtn = document.createElement("button");
-   editBtn.textContent = "Edit";
-   editBtn.addEventListener("click", function(){
-    const updatedTask = prompt ("Enter updated task", li.innerText);
-    if( updatedTask !== null && updatedTask.trim() !== ""){
-        li.textContent = updatedTask.trim();
-        li.appendChild(editBtn);
-    }
-   })
-   li.appendChild(editBtn);
-
-// Delete button for each task
-const deleteBtn = document.createElement("button");
-deleteBtn.textContent = "Delete"
-li.appendChild(deleteBtn);
-deleteBtn.addEventListener("click", function(){
+  // Delete button for each task
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+  li.appendChild(deleteBtn);
+  deleteBtn.addEventListener("click", function () {
     li.remove();
-})
+  });
 
-
-    input.value = "";
-
-})
+  input.value = "";
+});
 
 // Read - display tasks (already done by default)
 
